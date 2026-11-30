@@ -9,6 +9,30 @@
 
 #define BARE_PNG_MAX_PIXELS (1ull << 28)
 
+static inline size_t
+bare_png__typedarray_element_size(js_typedarray_type_t type) {
+  switch (type) {
+  case js_int8array:
+  case js_uint8array:
+  case js_uint8clampedarray:
+    return 1;
+  case js_int16array:
+  case js_uint16array:
+  case js_float16array:
+    return 2;
+  case js_int32array:
+  case js_uint32array:
+  case js_float32array:
+    return 4;
+  case js_float64array:
+  case js_bigint64array:
+  case js_biguint64array:
+    return 8;
+  }
+
+  return 0;
+}
+
 typedef struct {
   uint8_t *data;
   size_t len;
@@ -216,10 +240,13 @@ bare_png_encode(js_env_t *env, js_callback_info_t *info) {
 
   assert(argc == 3);
 
+  js_typedarray_type_t type;
   uint8_t *data;
   size_t data_len;
-  err = js_get_typedarray_info(env, argv[0], NULL, (void **) &data, &data_len, NULL, NULL);
+  err = js_get_typedarray_info(env, argv[0], &type, (void **) &data, &data_len, NULL, NULL);
   assert(err == 0);
+
+  data_len *= bare_png__typedarray_element_size(type);
 
   int64_t width;
   err = js_get_value_int64(env, argv[1], &width);

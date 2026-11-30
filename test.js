@@ -43,6 +43,15 @@ test('encode rejects data smaller than width * height * 4', (t) => {
   )
 })
 
+test('encode accepts pixel data in a wider typed array', (t) => {
+  const data = Uint8Array.from({ length: 2 * 2 * 4 }, (_, i) => i * 16)
+
+  t.alike(
+    png.encode({ width: 2, height: 2, data: new Uint32Array(data.buffer) }),
+    png.encode({ width: 2, height: 2, data })
+  )
+})
+
 function buildPng(width, height) {
   const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 

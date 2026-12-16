@@ -30,7 +30,7 @@ set(PNG_SHARED OFF)
 set(PNG_TESTS OFF)
 set(PNG_TOOLS OFF)
 
-fetch_package("github:pnggroup/libpng@1.6.58")
+fetch_package("github:pnggroup/libpng@1.6.59")
 
 add_bare_module(bare_png)
 

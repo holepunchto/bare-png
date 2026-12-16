@@ -10,7 +10,7 @@ project(bare_png C)
 set(ZLIB_BUILD_SHARED OFF)
 
 fetch_package(
-  "github:madler/zlib@1.3.2"
+  "github:madler/zlib#v1.4"
   SOURCE_DIR zlib_SOURCE_DIR
   BINARY_DIR zlib_BINARY_DIR
 )
